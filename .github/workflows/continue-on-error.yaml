@@ -1,0 +1,17 @@
+name: CI Pipeline
+
+on: [push]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run experimental linter
+        run: npm run lint:experimental
+        continue-on-error: true # If this step fails, the job will NOT stop
+
+      - name: Run critical unit tests
+        run: npm test # This step will still execute even if the linter fails
